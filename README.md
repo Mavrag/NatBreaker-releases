@@ -101,8 +101,7 @@ Releases marked **Pre-release** are test builds; the app only offers stable rele
 
 ## Support
 
-- Issues: [github.com/Mavrag/NATBreaker-releases/issues](https://github.com/Mavrag/NATBreaker-releases/issues)
-- Email: support@natbreaker.io
+Questions, bugs and licences: [open an issue](https://github.com/Mavrag/NATBreaker-releases/issues).
 
 ---
 
