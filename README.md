@@ -1,69 +1,101 @@
 # NATBreaker
 
-**Automated NAT traversal for self-hosted servers — expose any port through a VPS without port forwarding.**
+**Put a home server behind CGNAT online — through a cheap VPS, without port forwarding, and protected.**
 
-NATBreaker sets up a WireGuard tunnel between your home server and a cheap VPS, automatically routing traffic so your services are publicly reachable via the VPS IP — no ISP cooperation required.
+NATBreaker connects your home server to a VPS over WireGuard and forwards the ports you choose, so players, apps and
+phones reach your server at the VPS's address. A firewall on the VPS (the *shield*) drops floods and scans before they
+ever reach your home connection. Everything is set up and run from one Windows app, over SSH.
 
----
+<p align="center">
+  <a href="https://github.com/Mavrag/NATBreaker-releases/releases/latest"><b>Download the latest release</b></a>
+</p>
 
-## Download
-
-Head to the [**Releases**](../../releases) tab and download the latest installer for Windows.
-
-| Platform | File |
-|---|---|
-| Windows 10/11 (x64) | `NATBreaker-Setup-x.x.x.exe` |
-
-> The app requires a license key after the trial period.
-
----
-
-## Screenshots
-
-<!-- Dashboard -->
-### Dashboard
-<img width="1190" height="1119" alt="image" src="https://github.com/user-attachments/assets/2568f0d8-f478-4e01-8ce8-27a9138c5f17" />
-
-<!-- Settings -->
-### Settings
-<img width="1184" height="814" alt="image" src="https://github.com/user-attachments/assets/cc103e9b-4b35-4ef5-bd87-319941348f1e" />
+![Overview: the path from the internet through the shield, gateway and tunnel to your home server](screenshots/overview.png)
 
 ---
 
 ## What it does
 
-- **One-click tunnel setup** — connects your home VM to a VPS via WireGuard with zero manual config
-- **Automatic NAT rules** — generates and applies iptables rules on both ends
-- **Port forwarding management** — manage which ports route through the VPS
-- **WireGuard peer management** — add additional devices (phones, game servers, etc.) to the tunnel
-- **Live monitoring** — CPU, memory, and network throughput for both VPS and VM
-- **Auto-updates** — the app checks this repository for new releases
+### Get online
+- **Setup wizard**: connects your home server to a VPS over WireGuard. It checks the VPS first (containers, IPv6-only,
+  blocked UDP, 1:1 NAT clouds like AWS, Oracle, GCP and Azure) and tells you in plain words what won't work.
+- **Apps & ports**: forward only the ports you choose. Templates for Minecraft, Valheim, CS2, Rust, Palworld, Terraria,
+  Factorio, Satisfactory, DayZ, 7 Days to Die, ARK SA, Enshrouded, Project Zomboid, TeamSpeak, Mumble, Plex,
+  Jellyfin, Home Assistant and web servers.
+- **Test reachability** for each app: checks the home server, the VPS and the internet and says where it breaks.
+- **Starts at boot** on both machines, and repairs itself if the tunnel isn't running.
+
+### See what's happening
+- **The path on the Overview**: your connection hop by hop, with live packet rates. Green gets through, red is what the
+  shield blocks. A failure points at the exact hop.
+- **Live numbers** streamed from each server, with a Live dot; the app falls back to normal reads if the stream stops.
+- **Monitoring**: flows, new connections and unique addresses per port, CPU, memory and throughput, kept for 30 days.
+- **Discord alerts**, including "tunnel down" (sent from outside the tunnel, so they still arrive).
+
+### Stay protected (Pro)
+- **The shield**: presets for games and phone systems, flood limits per port, automatic bans of single addresses
+  (never whole networks, so players on the same provider still get in), an allowlist, and an attack radar.
+- **Updates without a gap**: shield rules are swapped make-before-break, so a reload never drops a connection.
+- **CrowdSec** and the **DigitalOcean edge firewall** as optional extra layers.
+- **A backup before every change**: NATBreaker saves a server's networking state before it touches it, and you can
+  restore any backup from Settings.
+
+### Phone systems (3CX)
+- **A Phone system profile**: a shield preset for SIP that keeps your SIP provider off every block list.
+- **Calls**: calls today, this week and this month, answered, missed and dropped, a one-way-audio check and a weekly
+  report.
+
+### Several admins, one server
+- Saves made from an outdated view are refused, so nobody silently undoes someone else's change.
+- Every server keeps a change history of who did what.
+- Server identities are pinned on first connect, and updates are verified with a signature before they install.
+
+---
+
+## Screenshots
+
+### Apps & ports
+![Apps & ports](screenshots/apps.png)
+
+### Protection
+![Protection: the shield, bans and the attack radar](screenshots/protection.png)
+
+### Monitoring
+![Monitoring](screenshots/monitoring.png)
+
+### Phone system
+![A phone system behind NATBreaker: calls and the SIP provider](screenshots/phone.png)
+
+<sub>Screenshots use example data and documentation addresses.</sub>
 
 ---
 
 ## Requirements
 
-- Windows 10 or 11 (64-bit)
-- A VPS running Ubuntu 22.04+ (DigitalOcean, Vultr, Hetzner, etc.)
-- SSH access to your VPS
+- Windows 10 or 11 (64-bit) for the app
+- A VPS running Ubuntu 22.04+ (DigitalOcean, Vultr, Hetzner, etc.) with SSH access
 - A home server or VM (Proxmox, Unraid, Windows, etc.)
 
 ---
 
 ## Installation
 
-1. Download `NATBreaker-Setup-x.x.x.exe` from the [Releases](../../releases) page
-2. Run the installer and follow the prompts
-3. Launch NATBreaker and complete the Setup Wizard
-4. Enter your license key when prompted (or continue with the trial)
+1. Download the latest `NATBreaker` installer from [Releases](../../releases/latest)
+2. Run it and follow the prompts
+3. Launch NATBreaker and complete the setup wizard
+
+Every install starts with a **14-day Pro trial** (up to 5 forwards). When it ends, your forwards keep working and you
+can still edit or remove them; adding forwards and changing the shield need a licence.
 
 ---
 
 ## Updating
 
-NATBreaker checks for updates automatically. When an update is available, a notification appears in the app — click **Download & Install** to apply it.
+NATBreaker checks this repository for new releases and shows a notification when one is available. Updates are
+verified (exact file, size and signature) before they install. You can also download the latest installer from
+[Releases](../../releases/latest) and run it over the existing installation.
 
-You can also manually download the latest version from [Releases](../../releases) and run it over the existing installation.
+Releases marked **Pre-release** are test builds; the app only offers stable releases.
 
 ---
 
@@ -76,10 +108,4 @@ You can also manually download the latest version from [Releases](../../releases
 
 ## License
 
-See [LICENSE](LICENSE). NATBreaker is proprietary software — source code is not included in this repository.
-
----
-
-<p align="center">
-  <a href="https://github.com/Mavrag/NATBreaker-releases/releases/latest">Download latest release</a>
-</p>
+See [LICENSE](LICENSE). NATBreaker is proprietary software; the source code is not included in this repository.
